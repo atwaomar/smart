@@ -1,2 +1,47 @@
-.vscode/
+# Éditeurs (les réglages partagés de .vscode sont gardés)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
 .idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Outils
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Données et datasets
+data/
+datasets/
+
+# Poids et sorties d'entraînement
+*.pt
+*.pth
+*.onnx
+*.engine
+runs/
+mlruns/
+mlartifacts/
+wandb/
+
+# Sujet du projet
+*.pdf
+
+# Système
+.DS_Store
+Thumbs.db
