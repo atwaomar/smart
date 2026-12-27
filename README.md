@@ -21,6 +21,22 @@ uv run pre-commit install
 Le hook `pre-commit` lance ruff (lint et formatage). Le hook `commit-msg` lance Commitizen et
 refuse les messages qui ne suivent pas [Conventional Commits](https://www.conventionalcommits.org/fr/).
 
+## MLflow
+
+Les entraînements et les modèles sont suivis avec MLflow, hébergé par
+[Databricks Free Edition](https://docs.databricks.com/aws/en/getting-started/free-edition).
+
+1. Créer un compte Free Edition et ouvrir l'espace de travail.
+2. Ouvrir **Settings > Developer > Access tokens > Manage > Generate new token**. Choisir une durée
+   qui couvre tout le projet : sans durée, le token peut expirer après 14 jours.
+   Scopes nécessaires (**Other APIs**) : `mlflow`, `unity-catalog`, `workspace` et `files`.
+3. Mettre l'adresse de l'espace et le token dans `.env` (`DATABRICKS_HOST` et `DATABRICKS_TOKEN`).
+4. Vérifier la connexion :
+
+```bash
+uv run python -m smart.tracking
+```
+
 ## Pipeline de training
 
 ### 1. Datalake et extraction
