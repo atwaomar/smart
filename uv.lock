@@ -898,6 +898,7 @@ dependencies = [
     { name = "httpx" },
     { name = "pillow" },
     { name = "python-decouple" },
+    { name = "pyyaml" },
     { name = "ultralytics-platform" },
 ]
 
@@ -915,6 +916,7 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.29.0" },
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "python-decouple", specifier = ">=3.8" },
+    { name = "pyyaml", specifier = ">=6.0.5" },
     { name = "ultralytics-platform", specifier = ">=0.1.45" },
 ]
 

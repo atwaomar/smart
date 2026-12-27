@@ -15,12 +15,14 @@ class Settings:
         dataset_version: Version figée du dataset, ou `None` pour son état actuel.
         data_dir: Dossier où sont rangées les données.
         api_key: Clé d'API Ultralytics, masquée à l'affichage.
+        seed: Graine des tirages aléatoires.
     """
 
     dataset: str | None
     dataset_version: int | None
     data_dir: Path
     api_key: str | None = field(repr=False)
+    seed: int = 42
 
 
 def load_settings() -> Settings:
@@ -30,7 +32,7 @@ def load_settings() -> Settings:
         Les réglages, où une valeur vide est remplacée par `None`.
 
     Raises:
-        ValueError: Si la version du dataset n'est pas un entier.
+        ValueError: Si la version du dataset ou la graine n'est pas un entier.
     """
     version = config("SMART_DATASET_VERSION", default="")
     return Settings(
@@ -38,4 +40,5 @@ def load_settings() -> Settings:
         dataset_version=int(version) if version else None,
         data_dir=Path(config("SMART_DATA_DIR", default="data")),
         api_key=config("ULTRALYTICS_API_KEY", default="") or None,
+        seed=int(config("SMART_SEED", default="") or 42),
     )

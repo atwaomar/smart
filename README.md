@@ -65,6 +65,22 @@ Contrôle le dataset téléchargé et écrit le rapport dans
 
 Les corrections se font sur la plateforme Ultralytics, puis dans une nouvelle version du dataset.
 
+### 3. Préparation
+
+```bash
+uv run python -m smart.preparation
+```
+
+Crée le dataset au format YOLO dans `data/processed/<proprietaire>/<nom>/<version>/`. Le dataset
+doit d'abord avoir été validé.
+
+- `images/<split>/` et `labels/<split>/` : les images et leurs boxes, sans les doublons ;
+- `config.yaml` : la configuration à donner à Ultralytics, avec les noms de classes du sujet ;
+- `preparation.json` : l'origine des splits, la seed et le nombre d'images par split.
+
+Les splits du datalake sont gardés. S'il n'y en a pas, ils sont tirés au sort à 60 % / 20 % / 20 %
+avec la seed `SMART_SEED`, sans séparer les variantes d'une même photo.
+
 ## Développement
 
 ```bash
