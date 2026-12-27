@@ -1,47 +1,18 @@
 """Ligne de commande de l'extraction : `python -m smart.extraction`."""
 
-import argparse
 import logging
 import sys
 from collections.abc import Sequence
-from pathlib import Path
 
 import httpx
 from ultralytics_platform import APIConnectionError, APIError, Platform
 
-from smart.config import Settings, load_settings
+from smart.cli import parse_args
+from smart.config import load_settings
 from smart.extraction.datalake import DatasetId
 from smart.extraction.download import extract_dataset
 
 logger = logging.getLogger(__name__)
-
-
-def parse_args(settings: Settings, argv: Sequence[str] | None = None) -> argparse.Namespace:
-    """Lit les arguments, avec les réglages du projet comme valeurs par défaut.
-
-    Args:
-        settings: Réglages du projet.
-        argv: Arguments à lire, ou `None` pour ceux de la ligne de commande.
-
-    Returns:
-        Les arguments lus.
-    """
-    parser = argparse.ArgumentParser(
-        prog="python -m smart.extraction",
-        description="Télécharge le dataset annoté depuis la plateforme Ultralytics.",
-    )
-    parser.add_argument("--dataset", default=settings.dataset, help="proprietaire/nom")
-    parser.add_argument(
-        "--version",
-        type=int,
-        default=settings.dataset_version,
-        help="version figée du dataset (par défaut : état actuel)",
-    )
-    parser.add_argument("--data-dir", type=Path, default=settings.data_dir)
-    args = parser.parse_args(argv)
-    if not args.dataset:
-        parser.error("indiquer --dataset, ou SMART_DATASET dans .env")
-    return args
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -58,7 +29,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         logging.getLogger(name).setLevel(logging.WARNING)
     try:
         settings = load_settings()
-        args = parse_args(settings, argv)
+        args = parse_args(
+            settings, "extraction", "Télécharge le dataset depuis la plateforme Ultralytics.", argv
+        )
         dataset = DatasetId.parse(args.dataset, args.version)
         with (
             Platform(api_key=settings.api_key) as platform,

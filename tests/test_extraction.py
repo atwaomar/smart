@@ -6,7 +6,7 @@ import pytest
 from ultralytics_platform import Platform
 
 from smart.config import Settings
-from smart.extraction.__main__ import main, parse_args
+from smart.extraction.__main__ import main
 from smart.extraction.datalake import DatasetId
 from smart.extraction.download import extract_dataset
 from smart.extraction.ndjson import image_path, parse_export
@@ -123,18 +123,6 @@ def test_split_is_optional_but_checked():
 def test_refuses_export_without_header(text):
     with pytest.raises(ValueError, match="Export invalide"):
         parse_export(text)
-
-
-def test_arguments_override_settings(tmp_path):
-    settings = Settings("omar/mains", 1, tmp_path, None)
-    assert parse_args(settings, []).dataset == "omar/mains"
-    args = parse_args(settings, ["--dataset", "omar/autre", "--version", "2"])
-    assert (args.dataset, args.version) == ("omar/autre", 2)
-
-
-def test_dataset_is_required(tmp_path):
-    with pytest.raises(SystemExit):
-        parse_args(Settings(None, None, tmp_path, None), [])
 
 
 def test_api_key_is_hidden(tmp_path):

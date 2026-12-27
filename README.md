@@ -48,6 +48,23 @@ Résultat, dans `data/raw/<proprietaire>/<nom>/<version>/` :
 Après une coupure, relancer la commande : seules les images manquantes sont téléchargées. Pour un
 entraînement reproductible, utiliser une version figée (onglet **Versions** du dataset).
 
+### 2. Validation
+
+```bash
+uv run python -m smart.validation
+```
+
+Contrôle le dataset téléchargé et écrit le rapport dans
+`data/reports/<proprietaire>/<nom>/<version>/validation.json`.
+
+- **Erreurs** (code de sortie 1, le dataset est refusé) : image manquante ou illisible, classe
+  inconnue ou absente d'un split, box mal formée, sans surface ou hors de l'image, même photo dans
+  plusieurs splits.
+- **Avertissements** : image sans box, box en double ou minuscule, classe rare, taille d'image
+  inattendue, noms de classes différents de ceux du sujet.
+
+Les corrections se font sur la plateforme Ultralytics, puis dans une nouvelle version du dataset.
+
 ## Développement
 
 ```bash
