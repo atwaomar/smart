@@ -21,6 +21,33 @@ uv run pre-commit install
 Le hook `pre-commit` lance ruff (lint et formatage). Le hook `commit-msg` lance Commitizen et
 refuse les messages qui ne suivent pas [Conventional Commits](https://www.conventionalcommits.org/fr/).
 
+## Pipeline de training
+
+### 1. Datalake et extraction
+
+Les images et les annotations sont gérées sur la [plateforme Ultralytics](https://platform.ultralytics.com).
+
+1. Créer un dataset de type **detect**, avec les 6 classes dans l'ordre, de `0_doigt` à `5_doigts`.
+2. Ajouter les images et dessiner une bounding box par main.
+3. Créer une clé dans **Settings > API Keys**.
+4. Copier `.env.example` en `.env`, puis y mettre la clé et l'identifiant du dataset.
+
+Télécharger le dataset :
+
+```bash
+uv run python -m smart.extraction
+uv run python -m smart.extraction --dataset proprietaire/nom --version 1
+```
+
+Résultat, dans `data/raw/<proprietaire>/<nom>/<version>/` :
+
+- `images/<split>/` : les images ;
+- `annotations.ndjson` : les classes et les bounding boxes. Il est écrit en dernier, donc sa
+  présence indique que l'extraction est complète.
+
+Après une coupure, relancer la commande : seules les images manquantes sont téléchargées. Pour un
+entraînement reproductible, utiliser une version figée (onglet **Versions** du dataset).
+
 ## Développement
 
 ```bash
@@ -45,4 +72,4 @@ src/smart/
 tests/
 ```
 
-Les instructions pour lancer la pipeline de training et le serving seront ajoutées avec ces briques.
+Les instructions pour lancer les étapes suivantes et le serving seront ajoutées avec ces briques.

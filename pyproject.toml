@@ -4,7 +4,11 @@ version = "0.1.0"
 description = "Reconnaissance du nombre de doigts levés par main avec YOLO, et chaîne MLOps associée."
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "httpx>=0.29.0",
+    "python-decouple>=3.8",
+    "ultralytics-platform>=0.1.45",
+]
 
 [build-system]
 requires = ["hatchling"]
